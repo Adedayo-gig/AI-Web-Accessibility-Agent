@@ -4,6 +4,7 @@ from flask import (
     jsonify, session, send_from_directory
 )
 import re
+import uuid
 
 app = Flask(__name__)
 app.secret_key = "ai-web-agent-demo-secret-key"
@@ -874,6 +875,55 @@ def add_product_route():
 
     return jsonify({
         "answer": add_to_cart(product, size)
+    })
+
+
+@app.route("/checkout", methods=["POST"])
+def checkout():
+    cart = get_cart()
+
+    if not cart:
+        return jsonify({
+            "success": False,
+            "message": "Your shopping cart is empty. Please add a product before checkout."
+        }), 400
+
+    total = sum(
+        item["price"] * item["quantity"]
+        for item in cart
+    )
+
+    order_number = "ORD-" + uuid.uuid4().hex[:8].upper()
+
+    order = {
+        "order_number": order_number,
+        "items": [item.copy() for item in cart],
+        "total": total,
+        "status": "Confirmed"
+    }
+
+    orders = session.get("orders", [])
+    orders.append(order)
+
+    session["orders"] = orders
+    session["cart"] = []
+    session.modified = True
+
+    return jsonify({
+        "success": True,
+        "message": (
+            f"Your order has been confirmed. "
+            f"Your order number is {order_number}. "
+            f"Your total is {total:,} naira."
+        ),
+        "order": order
+    })
+
+
+@app.route("/orders")
+def view_orders():
+    return jsonify({
+        "orders": session.get("orders", [])
     })
 
 

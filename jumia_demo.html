@@ -113,6 +113,14 @@
             margin-top: 15px;
         }
 
+        .checkout-button {
+            background: #16833b;
+        }
+
+        .checkout-button:hover {
+            background: #10652d;
+        }
+
         a {
             color: #0759a5;
         }
@@ -199,6 +207,10 @@
 
         <button onclick="loadCart()">Refresh Cart</button>
         <button onclick="clearCart()">Clear Cart</button>
+
+        <button class="checkout-button" onclick="checkout()">
+            Proceed to Checkout
+        </button>
     </div>
 
     <div class="agent">
@@ -298,12 +310,8 @@
 
         } catch (error) {
 
-            addMessage(
-                "Agent: " + error.message,
-                "agent-message"
-            );
-
-            speak("Sorry, something went wrong.");
+            addMessage("Agent: " + error.message, "agent-message");
+            speak(error.message);
         }
     }
 
@@ -358,7 +366,10 @@
             cartContent.replaceChildren();
 
             if (!data.cart || data.cart.length === 0) {
-                cartContent.textContent = "Your shopping cart is empty.";
+
+                cartContent.textContent =
+                    "Your shopping cart is empty.";
+
             } else {
 
                 data.cart.forEach(item => {
@@ -374,12 +385,12 @@
                         Number(item.price).toLocaleString("en-NG");
 
                     cartContent.appendChild(div);
-
                 });
             }
 
             const total = document.createElement("p");
             total.className = "total";
+
             total.textContent =
                 "Total: ₦" +
                 Number(data.total || 0).toLocaleString("en-NG");
@@ -396,6 +407,51 @@
     async function clearCart() {
 
         await sendMessage("clear my cart");
+    }
+
+    async function checkout() {
+
+        const confirmed = confirm(
+            "Are you sure you want to confirm this order?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            const response = await fetch("/checkout", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Checkout failed."
+                );
+            }
+
+            addMessage(
+                "Agent: " + data.message,
+                "agent-message"
+            );
+
+            speak(data.message);
+
+            await loadCart();
+
+        } catch (error) {
+
+            addMessage(
+                "Agent: " + error.message,
+                "agent-message"
+            );
+
+            speak(error.message);
+        }
     }
 
     function startListening() {
