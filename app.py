@@ -1,5 +1,8 @@
 
-from flask import Flask, render_template_string, request, jsonify, session
+from flask import (
+    Flask, render_template_string, request,
+    jsonify, session, send_from_directory
+)
 import re
 
 app = Flask(__name__)
@@ -482,6 +485,7 @@ button:disabled {
         Browse shoes, choose your size and add products to your cart.
         You can also use the AI Web Accessibility Agent below.
     </p>
+    <p><a href="/jumia-demo">Open Jumia-style demo store</a></p>
 </header>
 
 <section class="panel">
@@ -651,23 +655,18 @@ if (SpeechRecognition) {
     recognition.onstart = function() {
         isListening = true;
         micButton.textContent = "Listening...";
-
         micButton.setAttribute("aria-pressed", "true");
-
         speechStatus.textContent = "Listening. Please speak.";
     };
 
     recognition.onresult = function(event) {
         input.value = event.results[0][0].transcript;
-
         speechStatus.textContent =
             "Speech recognised: " + input.value;
-
         input.focus();
     };
 
     recognition.onerror = function(event) {
-
         const messages = {
             "not-allowed": "Please allow microphone access.",
             "no-speech": "No speech was detected. Try again.",
@@ -681,14 +680,11 @@ if (SpeechRecognition) {
 
     recognition.onend = function() {
         isListening = false;
-
         micButton.textContent = "🎤 Speak";
-
         micButton.setAttribute("aria-pressed", "false");
     };
 
     micButton.addEventListener("click", function() {
-
         if (isListening) {
             recognition.stop();
         } else {
@@ -702,19 +698,15 @@ if (SpeechRecognition) {
     });
 
 } else {
-
     micButton.disabled = true;
     micButton.textContent = "Voice input unavailable";
-
     speechStatus.textContent =
         "Use a browser that supports speech recognition, such as Chrome.";
 }
 
 
 function addMessage(message, sender) {
-
     const element = document.createElement("div");
-
     element.className = "message " + sender;
     element.textContent = message;
 
@@ -724,27 +716,20 @@ function addMessage(message, sender) {
 
 
 async function refreshCart() {
-
     try {
-
         const response = await fetch("/cart");
         const data = await response.json();
-
         cartDisplay.textContent = data.summary;
-
     } catch (error) {
-
         cartDisplay.textContent = "Unable to load your cart.";
     }
 }
 
 
 async function addProduct(productName, sizeElementId) {
-
     const size = document.getElementById(sizeElementId).value;
 
     try {
-
         const response = await fetch("/add-to-cart", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
@@ -757,13 +742,11 @@ async function addProduct(productName, sizeElementId) {
         const data = await response.json();
 
         addMessage("Agent: " + data.answer, "agent");
-
         speakText(data.answer);
 
         await refreshCart();
 
     } catch (error) {
-
         addMessage(
             "Agent: Unable to add this shoe to the cart.",
             "agent"
@@ -777,7 +760,6 @@ document.getElementById("refresh-cart")
 
 
 form.addEventListener("submit", async function(event) {
-
     event.preventDefault();
 
     const message = input.value.trim();
@@ -785,13 +767,10 @@ form.addEventListener("submit", async function(event) {
     if (!message) return;
 
     addMessage("You: " + message, "user");
-
     input.value = "";
-
     sendButton.disabled = true;
 
     try {
-
         const response = await fetch("/chat", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
@@ -807,13 +786,11 @@ form.addEventListener("submit", async function(event) {
         }
 
         addMessage("Agent: " + data.answer, "agent");
-
         speakText(data.answer);
 
         await refreshCart();
 
     } catch (error) {
-
         addMessage(
             "Agent: Something went wrong. Please try again.",
             "agent"
@@ -838,9 +815,14 @@ def home():
     return render_template_string(HTML_PAGE, products=products)
 
 
+# NEW ROUTE: OPEN THE SEPARATE JUMIA-STYLE DEMO WEBSITE
+@app.route("/jumia-demo")
+def jumia_demo():
+    return send_from_directory(app.root_path, "jumia_demo.html")
+
+
 @app.route("/chat", methods=["POST"])
 def chat():
-
     data = request.get_json(silent=True) or {}
     question = data.get("message", "")
 
@@ -854,7 +836,6 @@ def chat():
 
 @app.route("/cart")
 def view_cart():
-
     cart = get_cart()
 
     total = sum(
@@ -871,7 +852,6 @@ def view_cart():
 
 @app.route("/add-to-cart", methods=["POST"])
 def add_product_route():
-
     data = request.get_json(silent=True) or {}
 
     name = data.get("name")
