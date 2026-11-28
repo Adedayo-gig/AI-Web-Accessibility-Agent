@@ -926,6 +926,36 @@ def view_orders():
         "orders": session.get("orders", [])
     })
 
+@app.route("/cancel-order", methods=["POST"])
+def cancel_order():
+    data = request.get_json(silent=True) or {}
+    order_number = data.get("order_number")
+
+    orders = session.get("orders", [])
+
+    for order in orders:
+        if order["order_number"] == order_number:
+
+            if order["status"] == "Cancelled":
+                return jsonify({
+                    "success": False,
+                    "message": "This order has already been cancelled."
+                }), 400
+
+            order["status"] = "Cancelled"
+
+            session["orders"] = orders
+            session.modified = True
+
+            return jsonify({
+                "success": True,
+                "message": f"Order {order_number} has been cancelled successfully."
+            })
+
+    return jsonify({
+        "success": False,
+        "message": "Order not found."
+    }), 404
 
 if __name__ == "__main__":
     app.run(debug=True)

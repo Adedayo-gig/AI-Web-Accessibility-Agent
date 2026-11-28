@@ -37,7 +37,10 @@
             gap: 20px;
         }
 
-        .product, .agent, .cart {
+        .product,
+        .agent,
+        .cart,
+        .order-history {
             background: white;
             padding: 18px;
             border-radius: 8px;
@@ -64,10 +67,11 @@
         }
 
         button:hover {
-            background: #d8750e;
+            opacity: 0.85;
         }
 
-        input, select {
+        input,
+        select {
             padding: 12px;
             border: 1px solid #ccc;
             border-radius: 5px;
@@ -98,11 +102,14 @@
             margin: 10px 0;
         }
 
-        .cart {
+        .cart,
+        .order-history,
+        .agent {
             margin: 20px 0;
         }
 
-        .cart-item {
+        .cart-item,
+        .order-item {
             padding: 10px 0;
             border-bottom: 1px solid #ddd;
         }
@@ -117,8 +124,27 @@
             background: #16833b;
         }
 
-        .checkout-button:hover {
-            background: #10652d;
+        .cancel-button {
+            background: #d62828;
+        }
+
+        .order-card {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 12px 0;
+        }
+
+        .order-status {
+            font-weight: bold;
+        }
+
+        .confirmed-status {
+            color: #16833b;
+        }
+
+        .cancelled-status {
+            color: #d62828;
         }
 
         a {
@@ -140,12 +166,14 @@
 
     <div class="products">
 
+        <!-- BLACK RUNNING SHOE -->
         <div class="product">
             <h3>Black Running Shoe</h3>
             <p class="price">₦12,000</p>
             <p>Available sizes: 40–45</p>
 
             <label for="size1">Choose size</label><br>
+
             <select id="size1">
                 <option value="40">40</option>
                 <option value="41">41</option>
@@ -160,12 +188,14 @@
             </button>
         </div>
 
+        <!-- WHITE SPORTS SHOE -->
         <div class="product">
             <h3>White Sports Shoe</h3>
             <p class="price">₦10,000</p>
             <p>Available sizes: 40–43</p>
 
             <label for="size2">Choose size</label><br>
+
             <select id="size2">
                 <option value="40">40</option>
                 <option value="41">41</option>
@@ -178,12 +208,14 @@
             </button>
         </div>
 
+        <!-- BLACK LEATHER SHOE -->
         <div class="product">
             <h3>Black Leather Shoe</h3>
             <p class="price">₦20,000</p>
             <p>Available sizes: 42–45</p>
 
             <label for="size3">Choose size</label><br>
+
             <select id="size3">
                 <option value="42">42</option>
                 <option value="43">43</option>
@@ -198,7 +230,9 @@
 
     </div>
 
+    <!-- SHOPPING CART -->
     <div class="cart">
+
         <h2>Shopping Cart</h2>
 
         <div id="cartContent" aria-live="polite">
@@ -211,9 +245,28 @@
         <button class="checkout-button" onclick="checkout()">
             Proceed to Checkout
         </button>
+
     </div>
 
+    <!-- ORDER HISTORY -->
+    <div class="order-history">
+
+        <h2>Order History</h2>
+
+        <p>View your previously confirmed orders.</p>
+
+        <button onclick="loadOrderHistory()">
+            View Order History
+        </button>
+
+        <div id="orderHistory" aria-live="polite">
+        </div>
+
+    </div>
+
+    <!-- AI ACCESSIBILITY AGENT -->
     <div class="agent">
+
         <h2>AI Accessibility Agent</h2>
 
         <p>
@@ -238,9 +291,12 @@
 
         <button onclick="sendMessage()">Send Message</button>
         <button onclick="startListening()">Speak</button>
+
     </div>
 
-    <p><a href="/">Return to the original agent page</a></p>
+    <p>
+        <a href="/">Return to the original agent page</a>
+    </p>
 
 </div>
 
@@ -248,53 +304,71 @@
 
     const messages = document.getElementById("chatMessages");
 
+    // DISPLAY CHAT MESSAGES
     function addMessage(text, type) {
+
         const p = document.createElement("p");
+
         p.className = type;
         p.textContent = text;
 
         messages.appendChild(p);
+
         messages.scrollTop = messages.scrollHeight;
     }
 
+
+    // TEXT TO SPEECH
     function speak(text) {
+
         if (!("speechSynthesis" in window)) return;
 
         window.speechSynthesis.cancel();
 
         const speech = new SpeechSynthesisUtterance(text);
+
         speech.lang = "en-NG";
         speech.rate = 0.9;
 
         window.speechSynthesis.speak(speech);
     }
 
+
+    // SEND MESSAGE TO AI AGENT
     async function sendMessage(message) {
 
         const input = document.getElementById("userMessage");
+
         const text = (message || input.value).trim();
 
         if (!text) return;
 
         addMessage("You: " + text, "user");
+
         input.value = "";
 
         try {
 
             const response = await fetch("/chat", {
+
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify({
                     message: text
                 })
+
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.error || data.answer || "Request failed.");
+                throw new Error(
+                    data.error || data.answer || "Request failed."
+                );
             }
 
             const reply =
@@ -304,17 +378,24 @@
                 "I could not understand that request.";
 
             addMessage("Agent: " + reply, "agent-message");
+
             speak(reply);
 
             await loadCart();
 
         } catch (error) {
 
-            addMessage("Agent: " + error.message, "agent-message");
+            addMessage(
+                "Agent: " + error.message,
+                "agent-message"
+            );
+
             speak(error.message);
         }
     }
 
+
+    // ADD PRODUCT TO CART
     async function addProduct(productName, sizeId) {
 
         const size = document.getElementById(sizeId).value;
@@ -322,46 +403,59 @@
         try {
 
             const response = await fetch("/add-to-cart", {
+
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify({
                     name: productName,
                     size: size
                 })
+
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.answer || "Could not add product.");
+                throw new Error(
+                    data.answer || "Could not add product."
+                );
             }
 
-            const reply = data.answer || "Product added to cart.";
+            const reply =
+                data.answer || "Product added to cart.";
 
             addMessage("Agent: " + reply, "agent-message");
+
             speak(reply);
 
             await loadCart();
 
         } catch (error) {
+
             alert(error.message);
         }
     }
 
+
+    // LOAD SHOPPING CART
     async function loadCart() {
 
         try {
 
             const response = await fetch("/cart");
+
             const data = await response.json();
 
             if (!response.ok) {
                 throw new Error("Could not load cart.");
             }
 
-            const cartContent = document.getElementById("cartContent");
+            const cartContent =
+                document.getElementById("cartContent");
 
             cartContent.replaceChildren();
 
@@ -375,6 +469,7 @@
                 data.cart.forEach(item => {
 
                     const div = document.createElement("div");
+
                     div.className = "cart-item";
 
                     div.textContent =
@@ -385,10 +480,12 @@
                         Number(item.price).toLocaleString("en-NG");
 
                     cartContent.appendChild(div);
+
                 });
             }
 
             const total = document.createElement("p");
+
             total.className = "total";
 
             total.textContent =
@@ -404,11 +501,15 @@
         }
     }
 
+
+    // CLEAR CART THROUGH THE AGENT
     async function clearCart() {
 
         await sendMessage("clear my cart");
     }
 
+
+    // CHECKOUT
     async function checkout() {
 
         const confirmed = confirm(
@@ -420,15 +521,19 @@
         try {
 
             const response = await fetch("/checkout", {
+
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 }
+
             });
 
             const data = await response.json();
 
             if (!response.ok) {
+
                 throw new Error(
                     data.message || "Checkout failed."
                 );
@@ -443,6 +548,8 @@
 
             await loadCart();
 
+            await loadOrderHistory();
+
         } catch (error) {
 
             addMessage(
@@ -454,6 +561,192 @@
         }
     }
 
+
+    // LOAD ORDER HISTORY
+    async function loadOrderHistory() {
+
+        const history =
+            document.getElementById("orderHistory");
+
+        history.textContent = "Loading order history...";
+
+        try {
+
+            const response = await fetch("/orders");
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error("Could not load order history.");
+            }
+
+            history.replaceChildren();
+
+            if (!data.orders || data.orders.length === 0) {
+
+                history.textContent =
+                    "You have no confirmed orders yet.";
+
+                speak("You have no confirmed orders yet.");
+
+                return;
+            }
+
+            data.orders.slice().reverse().forEach(order => {
+
+                const card = document.createElement("div");
+
+                card.className = "order-card";
+
+                // ORDER NUMBER
+                const heading = document.createElement("h3");
+
+                heading.textContent =
+                    "Order: " + order.order_number;
+
+                card.appendChild(heading);
+
+                // ORDER STATUS
+                const status = document.createElement("p");
+
+                status.className =
+                    order.status === "Cancelled"
+                    ? "order-status cancelled-status"
+                    : "order-status confirmed-status";
+
+                status.textContent =
+                    "Status: " + order.status;
+
+                card.appendChild(status);
+
+                // PRODUCTS
+                const itemsHeading = document.createElement("p");
+
+                itemsHeading.textContent = "Products:";
+
+                card.appendChild(itemsHeading);
+
+                (order.items || []).forEach(item => {
+
+                    const itemLine =
+                        document.createElement("p");
+
+                    itemLine.className = "order-item";
+
+                    itemLine.textContent =
+                        item.name +
+                        " | Size: " + item.size +
+                        " | Quantity: " + item.quantity +
+                        " | Price: ₦" +
+                        Number(item.price).toLocaleString("en-NG");
+
+                    card.appendChild(itemLine);
+
+                });
+
+                // ORDER TOTAL
+                const total = document.createElement("p");
+
+                total.className = "total";
+
+                total.textContent =
+                    "Order Total: ₦" +
+                    Number(order.total || 0).toLocaleString("en-NG");
+
+                card.appendChild(total);
+
+                // CANCEL BUTTON FOR CONFIRMED ORDERS
+                if (order.status === "Confirmed") {
+
+                    const cancelButton =
+                        document.createElement("button");
+
+                    cancelButton.textContent = "Cancel Order";
+
+                    cancelButton.className = "cancel-button";
+
+                    cancelButton.onclick = function() {
+
+                        cancelOrder(order.order_number);
+
+                    };
+
+                    card.appendChild(cancelButton);
+                }
+
+                history.appendChild(card);
+
+            });
+
+            speak("Your order history has been loaded.");
+
+        } catch (error) {
+
+            history.textContent =
+                "Could not load order history: " + error.message;
+
+            speak(error.message);
+        }
+    }
+
+
+    // CANCEL ORDER
+    async function cancelOrder(orderNumber) {
+
+        const confirmed = confirm(
+            "Are you sure you want to cancel order " +
+            orderNumber + "?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            const response = await fetch("/cancel-order", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    order_number: orderNumber
+                })
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message || "Could not cancel order."
+                );
+            }
+
+            addMessage(
+                "Agent: " + data.message,
+                "agent-message"
+            );
+
+            speak(data.message);
+
+            await loadOrderHistory();
+
+        } catch (error) {
+
+            addMessage(
+                "Agent: " + error.message,
+                "agent-message"
+            );
+
+            speak(error.message);
+        }
+    }
+
+
+    // SPEECH INPUT
     function startListening() {
 
         const SpeechRecognition =
@@ -461,17 +754,26 @@
             window.webkitSpeechRecognition;
 
         if (!SpeechRecognition) {
-            alert("Speech recognition is not supported by this browser.");
+
+            alert(
+                "Speech recognition is not supported by this browser."
+            );
+
             return;
         }
 
         const recognition = new SpeechRecognition();
 
         recognition.lang = "en-NG";
+
         recognition.interimResults = false;
 
         recognition.onstart = function() {
-            addMessage("Agent: Listening...", "agent-message");
+
+            addMessage(
+                "Agent: Listening...",
+                "agent-message"
+            );
         };
 
         recognition.onresult = function(event) {
@@ -488,7 +790,8 @@
         recognition.onerror = function(event) {
 
             addMessage(
-                "Agent: Speech recognition error: " + event.error,
+                "Agent: Speech recognition error: " +
+                event.error,
                 "agent-message"
             );
         };
@@ -496,6 +799,8 @@
         recognition.start();
     }
 
+
+    // LOAD CART WHEN PAGE OPENS
     loadCart();
 
 </script>
