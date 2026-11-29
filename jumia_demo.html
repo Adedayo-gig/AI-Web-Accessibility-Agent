@@ -13,9 +13,10 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f4f5f7;
-            margin: 0;
+            background: #f5f5f5;
             color: #222;
+            margin: 0;
+            line-height: 1.5;
         }
 
         header {
@@ -25,130 +26,137 @@
             text-align: center;
         }
 
-        .container {
+        main {
             max-width: 1100px;
-            margin: 25px auto;
-            padding: 15px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            margin-top: 0;
         }
 
         .products {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
+            gap: 18px;
         }
 
-        .product,
-        .agent,
-        .cart,
-        .order-history {
-            background: white;
-            padding: 18px;
+        .product {
+            border: 1px solid #ddd;
             border-radius: 8px;
-            box-shadow: 0 2px 7px #ddd;
+            padding: 15px;
         }
 
         .product h3 {
-            margin-top: 5px;
+            margin-top: 0;
         }
 
         .price {
             color: #f68b1e;
+            font-size: 20px;
             font-weight: bold;
         }
 
         button {
             background: #f68b1e;
-            border: none;
-            padding: 11px 15px;
             color: white;
+            border: none;
             border-radius: 5px;
+            padding: 11px 15px;
             cursor: pointer;
             margin: 5px 3px;
+            font-size: 15px;
         }
 
         button:hover {
-            opacity: 0.85;
+            background: #d96f05;
         }
 
-        input,
-        select {
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            margin: 5px 0;
+        button:focus,
+        input:focus,
+        select:focus {
+            outline: 3px solid #222;
+            outline-offset: 2px;
         }
 
-        input {
-            width: 100%;
+        .danger {
+            background: #c62828;
         }
 
-        #chatMessages {
-            background: #f8f8f8;
-            min-height: 150px;
-            max-height: 300px;
-            overflow-y: auto;
-            padding: 12px;
-            margin: 12px 0;
-            border: 1px solid #ddd;
-        }
-
-        .user {
-            color: #0759a5;
-            margin: 10px 0;
-        }
-
-        .agent-message {
-            color: #167a35;
-            margin: 10px 0;
-        }
-
-        .cart,
-        .order-history,
-        .agent {
-            margin: 20px 0;
+        .danger:hover {
+            background: #991b1b;
         }
 
         .cart-item,
         .order-item {
-            padding: 10px 0;
             border-bottom: 1px solid #ddd;
+            padding: 12px 0;
         }
 
         .total {
-            font-size: 19px;
+            font-size: 20px;
             font-weight: bold;
             margin-top: 15px;
         }
 
-        .checkout-button {
-            background: #16833b;
+        #chatBox {
+            height: 280px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #fafafa;
         }
 
-        .cancel-button {
-            background: #d62828;
-        }
-
-        .order-card {
-            border: 1px solid #ddd;
+        .user-message {
+            background: #e3f2fd;
+            padding: 10px;
             border-radius: 6px;
-            padding: 15px;
-            margin: 12px 0;
+            margin: 8px 0;
         }
 
-        .order-status {
+        .agent-message {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 8px 0;
+        }
+
+        #userInput {
+            width: 70%;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        .status {
             font-weight: bold;
         }
 
-        .confirmed-status {
-            color: #16833b;
+        .muted {
+            color: #666;
         }
 
-        .cancelled-status {
-            color: #d62828;
-        }
+        @media (max-width: 600px) {
+            main {
+                padding: 10px;
+            }
 
-        a {
-            color: #0759a5;
+            #userInput {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+
+            button {
+                margin: 5px 0;
+            }
         }
     </style>
 </head>
@@ -160,173 +168,166 @@
     <p>Shop using the AI assistant</p>
 </header>
 
-<div class="container">
+<main>
 
-    <h2>Available Shoes</h2>
+    <!-- AVAILABLE PRODUCTS -->
+    <section>
+        <h2>Available Shoes</h2>
 
-    <div class="products">
+        <div class="products">
 
-        <!-- BLACK RUNNING SHOE -->
-        <div class="product">
-            <h3>Black Running Shoe</h3>
-            <p class="price">₦12,000</p>
-            <p>Available sizes: 40–45</p>
+            <div class="product">
+                <h3>Black Running Shoe</h3>
+                <p class="price">₦12,000</p>
+                <p>Available sizes: 40–45</p>
 
-            <label for="size1">Choose size</label><br>
+                <label for="blackRunningSize">Choose size</label>
+                <select id="blackRunningSize">
+                    <option value="40">40</option>
+                    <option value="41">41</option>
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                    <option value="44">44</option>
+                    <option value="45">45</option>
+                </select>
 
-            <select id="size1">
-                <option value="40">40</option>
-                <option value="41">41</option>
-                <option value="42">42</option>
-                <option value="43">43</option>
-                <option value="44">44</option>
-                <option value="45">45</option>
-            </select><br>
+                <button onclick="addProduct('Black Running Shoe', 'blackRunningSize')">
+                    Add to Cart
+                </button>
+            </div>
 
-            <button onclick="addProduct('Black Running Shoe', 'size1')">
-                Add to Cart
-            </button>
+            <div class="product">
+                <h3>White Sports Shoe</h3>
+                <p class="price">₦10,000</p>
+                <p>Available sizes: 40–43</p>
+
+                <label for="whiteSportsSize">Choose size</label>
+                <select id="whiteSportsSize">
+                    <option value="40">40</option>
+                    <option value="41">41</option>
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                </select>
+
+                <button onclick="addProduct('White Sports Shoe', 'whiteSportsSize')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <h3>Black Leather Shoe</h3>
+                <p class="price">₦20,000</p>
+                <p>Available sizes: 42–45</p>
+
+                <label for="blackLeatherSize">Choose size</label>
+                <select id="blackLeatherSize">
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                    <option value="44">44</option>
+                    <option value="45">45</option>
+                </select>
+
+                <button onclick="addProduct('Black Leather Shoe', 'blackLeatherSize')">
+                    Add to Cart
+                </button>
+            </div>
+
         </div>
+    </section>
 
-        <!-- WHITE SPORTS SHOE -->
-        <div class="product">
-            <h3>White Sports Shoe</h3>
-            <p class="price">₦10,000</p>
-            <p>Available sizes: 40–43</p>
-
-            <label for="size2">Choose size</label><br>
-
-            <select id="size2">
-                <option value="40">40</option>
-                <option value="41">41</option>
-                <option value="42">42</option>
-                <option value="43">43</option>
-            </select><br>
-
-            <button onclick="addProduct('White Sports Shoe', 'size2')">
-                Add to Cart
-            </button>
-        </div>
-
-        <!-- BLACK LEATHER SHOE -->
-        <div class="product">
-            <h3>Black Leather Shoe</h3>
-            <p class="price">₦20,000</p>
-            <p>Available sizes: 42–45</p>
-
-            <label for="size3">Choose size</label><br>
-
-            <select id="size3">
-                <option value="42">42</option>
-                <option value="43">43</option>
-                <option value="44">44</option>
-                <option value="45">45</option>
-            </select><br>
-
-            <button onclick="addProduct('Black Leather Shoe', 'size3')">
-                Add to Cart
-            </button>
-        </div>
-
-    </div>
 
     <!-- SHOPPING CART -->
-    <div class="cart">
-
+    <section>
         <h2>Shopping Cart</h2>
 
-        <div id="cartContent" aria-live="polite">
+        <div id="cartItems" aria-live="polite">
             Loading cart...
         </div>
 
+        <p class="total" id="cartTotal">Total: ₦0</p>
+
         <button onclick="loadCart()">Refresh Cart</button>
-        <button onclick="clearCart()">Clear Cart</button>
+        <button class="danger" onclick="clearCart()">Clear Cart</button>
+        <button type="button" onclick="checkout()">Checkout</button>
+    </section>
 
-        <button class="checkout-button" onclick="checkout()">
-            Proceed to Checkout
-        </button>
-
-    </div>
 
     <!-- ORDER HISTORY -->
-    <div class="order-history">
-
+    <section>
         <h2>Order History</h2>
 
-        <p>View your previously confirmed orders.</p>
-
-        <button onclick="loadOrderHistory()">
-            View Order History
-        </button>
+        <button onclick="loadOrderHistory()">View Order History</button>
 
         <div id="orderHistory" aria-live="polite">
+            <p class="muted">Your orders will appear here.</p>
         </div>
+    </section>
 
-    </div>
 
     <!-- AI ACCESSIBILITY AGENT -->
-    <div class="agent">
-
+    <section>
         <h2>AI Accessibility Agent</h2>
 
         <p>
-            Ask the agent to find shoes, check prices, select sizes,
-            add products to your cart or remove products.
+            Type a request below. The agent can help you find products,
+            add products to your cart, remove products and clear your cart.
         </p>
 
-        <div id="chatMessages" aria-live="polite">
-            <p class="agent-message">
-                Agent: Hello! How can I help you shop today?
-            </p>
+        <div id="chatBox" aria-live="polite" aria-label="Chat conversation">
+            <div class="agent-message">
+                Agent: Hello! Welcome to the AI Accessibility Shopping Store.
+                How can I help you?
+            </div>
         </div>
 
-        <label for="userMessage">Enter your request</label>
+        <label for="userInput">Enter your message</label><br>
 
         <input
             type="text"
-            id="userMessage"
-            placeholder="Find a black shoe size 45 below 15000"
+            id="userInput"
+            placeholder="Example: Find a black shoe below 15000"
             onkeydown="if(event.key === 'Enter') sendMessage()"
         >
 
-        <button onclick="sendMessage()">Send Message</button>
+        <button onclick="sendMessage()">Send</button>
         <button onclick="startListening()">Speak</button>
+    </section>
 
-    </div>
+    <section style="background:#f2f5fa; padding:20px; margin:25px 0; border-radius:10px; text-align:center;">
+    <h2>Original AI Accessibility Agent</h2>
+    <p>Use the original standalone AI agent without the shopping store.</p>
+    <a href="/agent" style="display:inline-block; background:#153e75; color:white; padding:12px 20px; text-decoration:none; border-radius:8px;">
+        Open Original AI Agent
+    </a>
+</section>
 
-    <p>
-        <a href="/">Return to the original agent page</a>
-    </p>
+</main>
 
-</div>
 
 <script>
 
-    const messages = document.getElementById("chatMessages");
+    // Display messages in the chat box
+    function addMessage(message, className) {
+        const chatBox = document.getElementById("chatBox");
 
-    // DISPLAY CHAT MESSAGES
-    function addMessage(text, type) {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = className;
+        messageDiv.textContent = message;
 
-        const p = document.createElement("p");
-
-        p.className = type;
-        p.textContent = text;
-
-        messages.appendChild(p);
-
-        messages.scrollTop = messages.scrollHeight;
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
     }
 
 
-    // TEXT TO SPEECH
-    function speak(text) {
-
-        if (!("speechSynthesis" in window)) return;
+    // Read agent responses aloud
+    function speak(message) {
+        if (!("speechSynthesis" in window)) {
+            return;
+        }
 
         window.speechSynthesis.cancel();
 
-        const speech = new SpeechSynthesisUtterance(text);
-
+        const speech = new SpeechSynthesisUtterance(message);
         speech.lang = "en-NG";
         speech.rate = 0.9;
 
@@ -334,474 +335,451 @@
     }
 
 
-    // SEND MESSAGE TO AI AGENT
-    async function sendMessage(message) {
+    // Send a message to the Flask AI agent
+    async function sendMessage() {
+        const input = document.getElementById("userInput");
+        const message = input.value.trim();
 
-        const input = document.getElementById("userMessage");
+        if (!message) {
+            return;
+        }
 
-        const text = (message || input.value).trim();
-
-        if (!text) return;
-
-        addMessage("You: " + text, "user");
-
+        addMessage("You: " + message, "user-message");
         input.value = "";
 
         try {
-
             const response = await fetch("/chat", {
-
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
-                    message: text
+                    message: message
                 })
-
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    data.error || data.answer || "Request failed."
-                );
+                throw new Error(data.error || "The agent could not process your request.");
             }
 
-            const reply =
-                data.answer ||
-                data.reply ||
-                data.response ||
-                "I could not understand that request.";
+            const answer = data.answer || data.reply || data.response ||
+                "The agent did not return a response.";
 
-            addMessage("Agent: " + reply, "agent-message");
-
-            speak(reply);
+            addMessage("Agent: " + answer, "agent-message");
+            speak(answer);
 
             await loadCart();
 
         } catch (error) {
-
-            addMessage(
-                "Agent: " + error.message,
-                "agent-message"
-            );
-
+            addMessage("Agent: " + error.message, "agent-message");
             speak(error.message);
         }
     }
 
 
-    // ADD PRODUCT TO CART
-    async function addProduct(productName, sizeId) {
-
-        const size = document.getElementById(sizeId).value;
+    // Add a product using the product card
+    async function addProduct(productName, sizeElementId) {
+        const size = document.getElementById(sizeElementId).value;
 
         try {
-
             const response = await fetch("/add-to-cart", {
-
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
                     name: productName,
                     size: size
                 })
-
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    data.answer || "Could not add product."
-                );
+                throw new Error(data.error || data.answer || "Could not add product.");
             }
 
-            const reply =
-                data.answer || "Product added to cart.";
+            const message = data.answer || data.message || "Product added to your cart.";
 
-            addMessage("Agent: " + reply, "agent-message");
-
-            speak(reply);
+            addMessage("Agent: " + message, "agent-message");
+            speak(message);
 
             await loadCart();
 
         } catch (error) {
-
-            alert(error.message);
-        }
-    }
-
-
-    // LOAD SHOPPING CART
-    async function loadCart() {
-
-        try {
-
-            const response = await fetch("/cart");
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error("Could not load cart.");
-            }
-
-            const cartContent =
-                document.getElementById("cartContent");
-
-            cartContent.replaceChildren();
-
-            if (!data.cart || data.cart.length === 0) {
-
-                cartContent.textContent =
-                    "Your shopping cart is empty.";
-
-            } else {
-
-                data.cart.forEach(item => {
-
-                    const div = document.createElement("div");
-
-                    div.className = "cart-item";
-
-                    div.textContent =
-                        item.name +
-                        " | Size: " + item.size +
-                        " | Quantity: " + item.quantity +
-                        " | Price: ₦" +
-                        Number(item.price).toLocaleString("en-NG");
-
-                    cartContent.appendChild(div);
-
-                });
-            }
-
-            const total = document.createElement("p");
-
-            total.className = "total";
-
-            total.textContent =
-                "Total: ₦" +
-                Number(data.total || 0).toLocaleString("en-NG");
-
-            cartContent.appendChild(total);
-
-        } catch (error) {
-
-            document.getElementById("cartContent").textContent =
-                "Could not load cart: " + error.message;
-        }
-    }
-
-
-    // CLEAR CART THROUGH THE AGENT
-    async function clearCart() {
-
-        await sendMessage("clear my cart");
-    }
-
-
-    // CHECKOUT
-    async function checkout() {
-
-        const confirmed = confirm(
-            "Are you sure you want to confirm this order?"
-        );
-
-        if (!confirmed) return;
-
-        try {
-
-            const response = await fetch("/checkout", {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                }
-
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-
-                throw new Error(
-                    data.message || "Checkout failed."
-                );
-            }
-
-            addMessage(
-                "Agent: " + data.message,
-                "agent-message"
-            );
-
-            speak(data.message);
-
-            await loadCart();
-
-            await loadOrderHistory();
-
-        } catch (error) {
-
-            addMessage(
-                "Agent: " + error.message,
-                "agent-message"
-            );
-
+            addMessage("Agent: " + error.message, "agent-message");
             speak(error.message);
         }
     }
 
 
-    // LOAD ORDER HISTORY
-    async function loadOrderHistory() {
+    // Load and display the shopping cart
+    async function loadCart() {
+        try {
+            const response = await fetch("/cart");
+            const data = await response.json();
 
-        const history =
-            document.getElementById("orderHistory");
+            if (!response.ok) {
+                throw new Error("Could not load your cart.");
+            }
 
-        history.textContent = "Loading order history...";
+            const cartItems = document.getElementById("cartItems");
+            const cartTotal = document.getElementById("cartTotal");
+
+            cartItems.innerHTML = "";
+
+            if (!data.cart || data.cart.length === 0) {
+                cartItems.textContent = "Your shopping cart is empty.";
+            } else {
+                data.cart.forEach(item => {
+                    const itemDiv = document.createElement("div");
+                    itemDiv.className = "cart-item";
+
+                    const name = item.name || item.product || "Product";
+                    const size = item.size || "Not specified";
+                    const quantity = item.quantity || 1;
+                    const price = Number(item.price || 0);
+
+                    itemDiv.textContent =
+                        name + " | Size: " + size +
+                        " | Quantity: " + quantity +
+                        " | Price: ₦" + price.toLocaleString("en-NG");
+
+                    cartItems.appendChild(itemDiv);
+                });
+            }
+
+            const total = Number(data.total || 0);
+            cartTotal.textContent = "Total: ₦" + total.toLocaleString("en-NG");
+
+        } catch (error) {
+            document.getElementById("cartItems").textContent = error.message;
+        }
+    }
+
+
+    // Clear the shopping cart through the existing /chat route
+    async function clearCart() {
+        const confirmed = confirm("Are you sure you want to clear your cart?");
+
+        if (!confirmed) {
+            return;
+        }
 
         try {
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: "clear my cart"
+                })
+            });
 
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to clear your cart.");
+            }
+
+            const answer = data.answer || "Your shopping cart has been cleared.";
+
+            addMessage("Agent: " + answer, "agent-message");
+            speak(answer);
+
+            await loadCart();
+
+        } catch (error) {
+            addMessage("Agent: " + error.message, "agent-message");
+            speak(error.message);
+        }
+    }
+
+
+    // Checkout and simulated payment
+    async function checkout() {
+        alert("Checkout function started");
+        const testPayment = prompt("Enter 1 for Card, 2 for Bank Transfer, or 3 for Cash on Delivery:");
+
+alert("You selected: " + testPayment);
+
+        // Ask for payment method before making any server request
+        const paymentMethod = prompt(
+            "Choose a payment method:\n\n" +
+            "1. Card (Demo)\n" +
+            "2. Bank Transfer (Demo)\n" +
+            "3. Cash on Delivery\n\n" +
+            "Enter 1, 2 or 3:"
+        );
+
+        // Stop if the user closes the prompt
+        if (paymentMethod === null) {
+            return;
+        }
+
+        const paymentOptions = {
+            "1": "Card (Demo)",
+            "2": "Bank Transfer (Demo)",
+            "3": "Cash on Delivery"
+        };
+
+        const selectedMethod = paymentOptions[paymentMethod.trim()];
+
+        if (!selectedMethod) {
+            alert("Invalid selection. Please enter 1, 2 or 3.");
+            return;
+        }
+
+        const confirmed = confirm(
+            "You selected: " + selectedMethod +
+            "\n\nContinue with checkout?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            // Check whether the cart contains products
+            const cartResponse = await fetch("/cart");
+            const cartData = await cartResponse.json();
+
+            if (!cartResponse.ok || !cartData.cart || cartData.cart.length === 0) {
+                const message = "Your shopping cart is empty. Please add a product first.";
+                addMessage("Agent: " + message, "agent-message");
+                speak(message);
+                return;
+            }
+
+            // Create the order
+            const checkoutResponse = await fetch("/checkout", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const checkoutData = await checkoutResponse.json();
+
+            if (!checkoutResponse.ok || !checkoutData.success) {
+                throw new Error(
+                    checkoutData.message || "Checkout could not be completed."
+                );
+            }
+
+            const orderNumber = checkoutData.order.order_number;
+
+            // Process the simulated payment
+            const paymentResponse = await fetch("/pay-order", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    order_number: orderNumber,
+                    payment_method: selectedMethod
+                })
+            });
+
+            const paymentData = await paymentResponse.json();
+
+            if (!paymentResponse.ok || !paymentData.success) {
+                throw new Error(
+                    paymentData.message ||
+                    "The order was created, but the payment update failed."
+                );
+            }
+
+            const message = paymentData.message;
+
+            addMessage("Agent: " + message, "agent-message");
+            speak(message);
+
+            await loadCart();
+            await loadOrderHistory();
+
+        } catch (error) {
+            addMessage("Agent: " + error.message, "agent-message");
+            speak(error.message);
+        }
+    }
+
+
+    // Load order history
+    async function loadOrderHistory() {
+        const historyDiv = document.getElementById("orderHistory");
+
+        try {
             const response = await fetch("/orders");
-
             const data = await response.json();
 
             if (!response.ok) {
                 throw new Error("Could not load order history.");
             }
 
-            history.replaceChildren();
+            historyDiv.innerHTML = "";
 
             if (!data.orders || data.orders.length === 0) {
-
-                history.textContent =
-                    "You have no confirmed orders yet.";
-
-                speak("You have no confirmed orders yet.");
-
+                historyDiv.textContent = "You have no orders yet.";
                 return;
             }
 
             data.orders.slice().reverse().forEach(order => {
+                const orderDiv = document.createElement("div");
+                orderDiv.className = "order-item";
 
-                const card = document.createElement("div");
-
-                card.className = "order-card";
-
-                // ORDER NUMBER
                 const heading = document.createElement("h3");
+                heading.textContent = "Order: " + order.order_number;
+                orderDiv.appendChild(heading);
 
-                heading.textContent =
-                    "Order: " + order.order_number;
-
-                card.appendChild(heading);
-
-                // ORDER STATUS
                 const status = document.createElement("p");
+                status.textContent = "Order Status: " + order.status;
+                status.className = "status";
+                orderDiv.appendChild(status);
 
-                status.className =
-                    order.status === "Cancelled"
-                    ? "order-status cancelled-status"
-                    : "order-status confirmed-status";
+                const paymentMethod = document.createElement("p");
+                paymentMethod.textContent =
+                    "Payment Method: " + (order.payment_method || "Not selected");
+                orderDiv.appendChild(paymentMethod);
 
-                status.textContent =
-                    "Status: " + order.status;
+                const paymentStatus = document.createElement("p");
+                paymentStatus.textContent =
+                    "Payment Status: " + (order.payment_status || "Not processed");
+                orderDiv.appendChild(paymentStatus);
 
-                card.appendChild(status);
+                if (order.items && order.items.length > 0) {
+                    order.items.forEach(item => {
+                        const itemText = document.createElement("p");
 
-                // PRODUCTS
-                const itemsHeading = document.createElement("p");
+                        itemText.textContent =
+                            (item.name || item.product || "Product") +
+                            " | Size: " + (item.size || "Not specified") +
+                            " | Quantity: " + (item.quantity || 1) +
+                            " | Price: ₦" +
+                            Number(item.price || 0).toLocaleString("en-NG");
 
-                itemsHeading.textContent = "Products:";
+                        orderDiv.appendChild(itemText);
+                    });
+                }
 
-                card.appendChild(itemsHeading);
-
-                (order.items || []).forEach(item => {
-
-                    const itemLine =
-                        document.createElement("p");
-
-                    itemLine.className = "order-item";
-
-                    itemLine.textContent =
-                        item.name +
-                        " | Size: " + item.size +
-                        " | Quantity: " + item.quantity +
-                        " | Price: ₦" +
-                        Number(item.price).toLocaleString("en-NG");
-
-                    card.appendChild(itemLine);
-
-                });
-
-                // ORDER TOTAL
                 const total = document.createElement("p");
-
                 total.className = "total";
-
                 total.textContent =
                     "Order Total: ₦" +
                     Number(order.total || 0).toLocaleString("en-NG");
 
-                card.appendChild(total);
+                orderDiv.appendChild(total);
 
-                // CANCEL BUTTON FOR CONFIRMED ORDERS
-                if (order.status === "Confirmed") {
-
-                    const cancelButton =
-                        document.createElement("button");
-
+                // Show cancellation button only for orders not already cancelled
+                if (order.status !== "Cancelled") {
+                    const cancelButton = document.createElement("button");
+                    cancelButton.className = "danger";
                     cancelButton.textContent = "Cancel Order";
 
-                    cancelButton.className = "cancel-button";
-
-                    cancelButton.onclick = function() {
-
+                    cancelButton.addEventListener("click", function () {
                         cancelOrder(order.order_number);
+                    });
 
-                    };
-
-                    card.appendChild(cancelButton);
+                    orderDiv.appendChild(cancelButton);
                 }
 
-                history.appendChild(card);
-
+                historyDiv.appendChild(orderDiv);
             });
 
-            speak("Your order history has been loaded.");
-
         } catch (error) {
-
-            history.textContent =
-                "Could not load order history: " + error.message;
-
-            speak(error.message);
+            historyDiv.textContent = error.message;
         }
     }
 
 
-    // CANCEL ORDER
+    // Cancel an order
     async function cancelOrder(orderNumber) {
-
         const confirmed = confirm(
-            "Are you sure you want to cancel order " +
-            orderNumber + "?"
+            "Are you sure you want to cancel order " + orderNumber + "?"
         );
 
-        if (!confirmed) return;
+        if (!confirmed) {
+            return;
+        }
 
         try {
-
             const response = await fetch("/cancel-order", {
-
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },
-
                 body: JSON.stringify({
                     order_number: orderNumber
                 })
-
             });
 
             const data = await response.json();
 
-            if (!response.ok) {
-
-                throw new Error(
-                    data.message || "Could not cancel order."
-                );
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not cancel this order.");
             }
 
-            addMessage(
-                "Agent: " + data.message,
-                "agent-message"
-            );
-
+            addMessage("Agent: " + data.message, "agent-message");
             speak(data.message);
 
             await loadOrderHistory();
 
         } catch (error) {
-
-            addMessage(
-                "Agent: " + error.message,
-                "agent-message"
-            );
-
+            addMessage("Agent: " + error.message, "agent-message");
             speak(error.message);
         }
     }
 
 
-    // SPEECH INPUT
+    // Voice input using the browser's speech recognition
     function startListening() {
-
         const SpeechRecognition =
-            window.SpeechRecognition ||
-            window.webkitSpeechRecognition;
+            window.SpeechRecognition || window.webkitSpeechRecognition;
 
         if (!SpeechRecognition) {
-
-            alert(
-                "Speech recognition is not supported by this browser."
-            );
-
+            const message = "Speech recognition is not supported by this browser. Please use Google Chrome.";
+            addMessage("Agent: " + message, "agent-message");
+            speak(message);
             return;
         }
 
         const recognition = new SpeechRecognition();
 
         recognition.lang = "en-NG";
-
+        recognition.continuous = false;
         recognition.interimResults = false;
 
-        recognition.onstart = function() {
-
-            addMessage(
-                "Agent: Listening...",
-                "agent-message"
-            );
+        recognition.onstart = function () {
+            addMessage("Agent: I am listening. Please speak now.", "agent-message");
         };
 
-        recognition.onresult = function(event) {
+        recognition.onresult = function (event) {
+            const spokenText = event.results[0][0].transcript;
 
-            const spokenText =
-                event.results[0][0].transcript;
+            document.getElementById("userInput").value = spokenText;
 
-            document.getElementById("userMessage").value =
-                spokenText;
-
-            sendMessage(spokenText);
+            sendMessage();
         };
 
-        recognition.onerror = function(event) {
+        recognition.onerror = function (event) {
+            const message = "Speech recognition error: " + event.error;
 
-            addMessage(
-                "Agent: Speech recognition error: " +
-                event.error,
-                "agent-message"
-            );
+            addMessage("Agent: " + message, "agent-message");
+            speak(message);
         };
 
         recognition.start();
     }
 
 
-    // LOAD CART WHEN PAGE OPENS
-    loadCart();
+    // Load cart and order history when the page opens
+    window.addEventListener("DOMContentLoaded", function () {
+        loadCart();
+        loadOrderHistory();
+    });
 
 </script>
 

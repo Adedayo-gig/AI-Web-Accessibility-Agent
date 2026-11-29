@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Web Accessibility Agent</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background: #153e75;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 10px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #153e75;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+
+        button:focus,
+        textarea:focus,
+        a:focus {
+            outline: 3px solid #ff9800;
+            outline-offset: 3px;
+        }
+
+        .send-btn {
+            background: #153e75;
+            color: white;
+        }
+
+        .mic-btn {
+            background: #198754;
+            color: white;
+        }
+
+        .speech-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .cart-btn {
+            background: #e67e22;
+            color: white;
+        }
+
+        .response {
+            background: #eef4ff;
+            border-left: 5px solid #153e75;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            min-height: 60px;
+        }
+
+        .cart-box {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .navigation {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .navigation a {
+            display: inline-block;
+            background: #153e75;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #555;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Web Accessibility Agent</h1>
+    <p>Interact with the web using text and voice</p>
+</header>
+
+<main>
+    <div class="container">
+
+        <h2>Talk to the Accessibility Agent</h2>
+
+        <p>
+            Enter a question or instruction below. The agent can help
+            you find products, check prices, sizes and manage your cart.
+        </p>
+
+        <form id="chatForm">
+
+            <label for="message">
+                <strong>Enter your request:</strong>
+            </label>
+
+            <textarea
+                id="message"
+                placeholder="Example: Find a black shoe below 15000 and size 45"
+                required
+            ></textarea>
+
+            <div>
+                <button type="submit" class="send-btn">
+                    Send Message
+                </button>
+
+                <button type="button" class="mic-btn" id="micButton">
+                    Speak
+                </button>
+
+                <button type="button" class="speech-btn" id="speechButton">
+                    Enable Speech
+                </button>
+
+                <button type="button" class="cart-btn" id="cartButton">
+                    View Cart
+                </button>
+            </div>
+
+        </form>
+
+        <p class="status" id="status" aria-live="polite"></p>
+
+        <div class="response" id="response" aria-live="polite">
+            Your response will appear here.
+        </div>
+
+        <div class="cart-box">
+
+            <h2>Shopping Cart Summary</h2>
+
+            <div id="cartSummary" aria-live="polite">
+                Your cart summary will appear here.
+            </div>
+
+        </div>
+
+        <div class="navigation">
+
+            <a href="/">
+                Return to Shopping Store
+            </a>
+
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>AI Web Accessibility Agent Prototype</p>
+</footer>
+
+<script>
+
+    const chatForm = document.getElementById("chatForm");
+    const messageInput = document.getElementById("message");
+    const responseDiv = document.getElementById("response");
+    const statusDiv = document.getElementById("status");
+    const cartSummaryDiv = document.getElementById("cartSummary");
+    const micButton = document.getElementById("micButton");
+    const speechButton = document.getElementById("speechButton");
+    const cartButton = document.getElementById("cartButton");
+
+    let speechEnabled = false;
+
+    function speak(text) {
+
+        if (!speechEnabled) {
+            return;
+        }
+
+        if (!("speechSynthesis" in window)) {
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+
+        utterance.lang = "en-NG";
+        utterance.rate = 0.9;
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+
+    speechButton.addEventListener("click", function() {
+
+        speechEnabled = !speechEnabled;
+
+        if (speechEnabled) {
+
+            speechButton.textContent = "Disable Speech";
+
+            speak("Speech output is enabled.");
+
+        } else {
+
+            speechButton.textContent = "Enable Speech";
+
+            window.speechSynthesis.cancel();
+        }
+
+    });
+
+
+    chatForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const message = messageInput.value.trim();
+
+        if (!message) {
+            return;
+        }
+
+        responseDiv.textContent = "Processing your request...";
+        statusDiv.textContent = "";
+
+        try {
+
+            const res = await fetch("/chat", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: message
+                })
+
+            });
+
+            const data = await res.json();
+
+            const answer = data.answer || data.reply || data.response || data.error || "No response received.";
+
+            responseDiv.textContent = answer;
+
+            speak(answer);
+
+            await loadCart();
+
+        } catch (error) {
+
+            responseDiv.textContent =
+                "Sorry, an error occurred while processing your request.";
+
+            speak(responseDiv.textContent);
+        }
+
+    });
+
+
+    async function loadCart() {
+
+        try {
+
+            const res = await fetch("/cart");
+
+            const data = await res.json();
+
+            if (!data.cart || data.cart.length === 0) {
+
+                cartSummaryDiv.textContent =
+                    "Your shopping cart is empty. Your total is zero naira.";
+
+                return;
+            }
+
+            let summary = "";
+
+            data.cart.forEach(function(item) {
+
+                summary +=
+                    item.name +
+                    (item.size ? " size " + item.size : "") +
+                    ", quantity " +
+                    item.quantity +
+                    ", price " +
+                    item.price.toLocaleString() +
+                    " naira. ";
+
+            });
+
+            summary +=
+                "Total: " +
+                data.total.toLocaleString() +
+                " naira.";
+
+            cartSummaryDiv.textContent = summary;
+
+        } catch (error) {
+
+            cartSummaryDiv.textContent =
+                "Unable to retrieve cart information.";
+        }
+
+    }
+
+
+    cartButton.addEventListener("click", async function() {
+
+        await loadCart();
+
+        const text = cartSummaryDiv.textContent;
+
+        responseDiv.textContent = text;
+
+        speak(text);
+    });
+
+
+    // Voice input
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (SpeechRecognition) {
+
+        const recognition = new SpeechRecognition();
+
+        recognition.lang = "en-NG";
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        micButton.addEventListener("click", function() {
+
+            try {
+
+                statusDiv.textContent = "Listening...";
+
+                recognition.start();
+
+            } catch (error) {
+
+                statusDiv.textContent =
+                    "Microphone is already active. Please wait.";
+            }
+
+        });
+
+
+        recognition.onresult = function(event) {
+
+            const transcript =
+                event.results[0][0].transcript;
+
+            messageInput.value = transcript;
+
+            statusDiv.textContent =
+                "Voice input received: " + transcript;
+
+            chatForm.requestSubmit();
+        };
+
+
+        recognition.onerror = function(event) {
+
+            statusDiv.textContent =
+                "Voice recognition error: " + event.error;
+        };
+
+
+        recognition.onend = function() {
+
+            if (statusDiv.textContent === "Listening...") {
+
+                statusDiv.textContent =
+                    "Listening stopped.";
+            }
+        };
+
+    } else {
+
+        micButton.disabled = true;
+
+        statusDiv.textContent =
+            "Voice input is not supported in this browser. Try Chrome.";
+    }
+
+
+    // Load cart when page opens
+    loadCart();
+
+</script>
+
+</body>
+</html>
